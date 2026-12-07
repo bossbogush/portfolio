@@ -30,14 +30,9 @@
 </head>
 <body>
 
-  <!-- ======================== ШАПКА И НАВИГАЦИЯ ========================
-       Липкая шапка (position: sticky) остаётся сверху при прокрутке.
-       Слева — логотип с инлайн-SVG, справа — меню из 4 якорных ссылок
-       и кнопка-бургер, которая показывается только на мобильных. -->
   <header class="header" id="header">
     <div class="container header__inner">
 
-      <!-- Логотип: векторная инлайн-графика (SVG) + текстовая подпись -->
       <a href="#home" class="logo" aria-label="Семён Ермолаев — на главную">
         <svg class="logo__icon" width="40" height="40" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
           <rect width="40" height="40" rx="10" fill="#4F46E5"/>
@@ -47,7 +42,6 @@
         <span class="logo__text">Семён&nbsp;Ермолаев</span>
       </a>
 
-      <!-- Основная навигация: 4 ссылки-якоря на ключевые разделы -->
       <nav class="nav" id="nav" aria-label="Основная навигация">
         <ul class="nav__list">
           <li><a class="nav__link" href="#home">Главная</a></li>
@@ -57,9 +51,8 @@
         </ul>
       </nav>
 
-      <!-- Кнопки шапки: переключение темы и бургер для мобильных экранов -->
       <div class="header__actions">
-        <!-- Переключатель светлой/тёмной темы (луна ↔ солнце) -->
+
         <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Включить тёмную тему">
           <svg class="theme-toggle__icon theme-toggle__icon--moon" width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
             <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
@@ -70,7 +63,6 @@
           </svg>
         </button>
 
-        <!-- Кнопка-бургер для мобильных экранов (≤ 768 px) -->
         <button class="burger" id="burger" type="button" aria-label="Открыть меню" aria-expanded="false" aria-controls="nav">
           <span class="burger__line"></span>
           <span class="burger__line"></span>
@@ -81,9 +73,7 @@
   </header>
 
   <main>
-    <!-- ======================== ГЛАВНЫЙ ЭКРАН (#home) ========================
-         Позиционирование личного бренда: специализация, ценность,
-         кнопки-CTA, цифры и оригинальное главное фото. -->
+
     <section class="hero section" id="home">
       <div class="container hero__inner">
         <div class="hero__content">
@@ -108,16 +98,12 @@
           </ul>
         </div>
 
-        <!-- Оригинальное главное фото с понятным путём и обязательным alt -->
         <figure class="hero__photo">
-          <img src="./assets/main-photo.jpg" alt="Семён Ермолаев — веб-разработчик на фрилансе за рабочим ноутбуком" width="480" height="600">
+          <img src="./main-photo.jpg" alt="Семён Ермолаев — веб-разработчик на фрилансе за рабочим ноутбуком" width="480" height="600">
         </figure>
       </div>
     </section>
 
-    <!-- ======================== ОБО МНЕ (#about) ========================
-         История специалиста, принципы работы, ключевые навыки (чипы)
-         и преимущества для клиента с инлайн-SVG-иконками. -->
     <section class="about section" id="about">
       <div class="container">
         <h2 class="section__title">Обо мне</h2>
@@ -149,7 +135,6 @@
             </ul>
           </div>
 
-          <!-- Преимущества для клиента: у каждой карточки своя SVG-иконка -->
           <div class="about__cards">
             <article class="advantage">
               <svg class="advantage__icon" width="28" height="28" viewBox="0 0 24 24" fill="none" aria-hidden="true">
@@ -181,16 +166,12 @@
       </div>
     </section>
 
-    <!-- ======================== УСЛУГИ И ЦЕНЫ (#services) ========================
-         Три пакета с ценой, составом и сроком — клиент сразу понимает
-         бюджет и объём работ. -->
     <section class="services section" id="services">
       <div class="container">
         <h2 class="section__title">Услуги и цены</h2>
         <p class="section__subtitle">Понятные пакеты без скрытых доплат. Точную смету пришлю после короткого брифа — обычно в тот же день.</p>
 
         <div class="services__grid">
-          <!-- Пакет 1: лендинг -->
           <article class="service">
             <svg class="service__icon" width="26" height="26" viewBox="0 0 24 24" fill="none" aria-hidden="true">
               <rect x="3" y="4" width="18" height="16" rx="2" stroke="currentColor" stroke-width="1.8"/>
@@ -207,7 +188,6 @@
             <p class="service__term">Срок: 2–3 недели</p>
           </article>
 
-          <!-- Пакет 2: многостраничный сайт -->
           <article class="service">
             <svg class="service__icon" width="26" height="26" viewBox="0 0 24 24" fill="none" aria-hidden="true">
               <path d="M12 3 3 8l9 5 9-5-9-5z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
@@ -224,7 +204,6 @@
             <p class="service__term">Срок: 4–6 недель</p>
           </article>
 
-          <!-- Пакет 3: поддержка -->
           <article class="service">
             <svg class="service__icon" width="26" height="26" viewBox="0 0 24 24" fill="none" aria-hidden="true">
               <path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L4 17v3h3l5.3-5.3a4 4 0 0 0 5.4-5.4l-2.6 2.6-2.1-2.1 2.6-2.6z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
@@ -245,9 +224,6 @@
       </div>
     </section>
 
-    <!-- ======================== ПРОЦЕСС РАБОТЫ (#process) ========================
-         Четыре шага от заявки до запуска: клиент видит маршрут проекта
-         и понимает, что происходит на каждом этапе. -->
     <section class="process section" id="process">
       <div class="container">
         <h2 class="section__title">Как я работаю</h2>
@@ -278,19 +254,15 @@
       </div>
     </section>
 
-    <!-- ======================== КЕЙСЫ КЛИЕНТОВ (#gallery) ========================
-         Сетка на CSS Grid: 2 колонки на десктопе и планшетах (4 карточки 2×2),
-         1 колонка на смартфонах — строго по требованию задания (2–3 колонки). -->
     <section class="gallery section" id="gallery">
       <div class="container">
         <h2 class="section__title">Портфолио</h2>
         <p class="section__subtitle">Избранные кейсы клиентов: лендинги, магазины и панели аналитики, которые уже работают.</p>
 
         <div class="gallery__grid">
-          <!-- Кейс 1 -->
           <article class="card">
             <figure class="card__figure">
-              <img src="./assets/work-1.jpg" alt="Лендинг кофейни «Утренний свет» на экране ноутбука" width="640" height="420" loading="lazy">
+              <img src="./work-1.jpg" alt="Лендинг кофейни «Утренний свет» на экране ноутбука" width="640" height="420" loading="lazy">
             </figure>
             <div class="card__body">
               <h3 class="card__title">Лендинг кофейни «Утренний свет»</h3>
@@ -299,10 +271,9 @@
             </div>
           </article>
 
-          <!-- Кейс 2 -->
           <article class="card">
             <figure class="card__figure">
-              <img src="./assets/work-2.jpg" alt="Каталог интернет-магазина кроссовок «StepUp» на мониторе" width="640" height="420" loading="lazy">
+              <img src="./work-2.jpg" alt="Каталог интернет-магазина кроссовок «StepUp» на мониторе" width="640" height="420" loading="lazy">
             </figure>
             <div class="card__body">
               <h3 class="card__title">Магазин кроссовок «StepUp»</h3>
@@ -311,10 +282,9 @@
             </div>
           </article>
 
-          <!-- Кейс 3 -->
           <article class="card">
             <figure class="card__figure">
-              <img src="./assets/work-3.jpg" alt="Экраны фитнес-приложения «PulseFit» на двух смартфонах" width="640" height="420" loading="lazy">
+              <img src="./work-3.jpg" alt="Экраны фитнес-приложения «PulseFit» на двух смартфонах" width="640" height="420" loading="lazy">
             </figure>
             <div class="card__body">
               <h3 class="card__title">Лендинг приложения «PulseFit»</h3>
@@ -323,10 +293,9 @@
             </div>
           </article>
 
-          <!-- Кейс 4 -->
           <article class="card">
             <figure class="card__figure">
-              <img src="./assets/work-4.jpg" alt="Дашборд аналитики «Метрика» на планшете" width="640" height="420" loading="lazy">
+              <img src="./work-4.jpg" alt="Дашборд аналитики «Метрика» на планшете" width="640" height="420" loading="lazy">
             </figure>
             <div class="card__body">
               <h3 class="card__title">Дашборд «Метрика»</h3>
@@ -338,10 +307,6 @@
       </div>
     </section>
 
-    <!-- ======================== КОНТАКТЫ (#contacts) ========================
-         Семантическая форма: JS перехватывает submit, выполняет кастомную
-         валидацию (в том числе проверку «@» и домена в email) и выводит
-         сообщение об ошибке или успехе без перезагрузки страницы. -->
     <section class="contacts section" id="contacts">
       <div class="container">
         <h2 class="section__title">Контакты</h2>
@@ -377,7 +342,6 @@
               <p class="form__error" id="message-error" aria-live="polite"></p>
             </div>
             <button class="btn btn--primary form__submit" type="submit">Отправить сообщение</button>
-            <!-- Общий статус формы: успех или ошибка (aria-live для скринридеров) -->
             <p class="form__status" id="form-status" role="status" aria-live="polite"></p>
           </form>
         </div>
@@ -385,9 +349,6 @@
     </section>
   </main>
 
-  <!-- ======================== ФУТЕР ========================
-       Копирайт 2026 года, кликабельные телефон и почта,
-       SVG-иконки соцсетей, открывающиеся в новой вкладке. -->
   <footer class="footer">
     <div class="container footer__inner">
       <p class="footer__copyright">© 2026 Семён Ермолаев. Все права защищены.</p>
@@ -423,7 +384,6 @@
     </div>
   </footer>
 
-  <!-- Подключение сценария: вся интерактивность сайта -->
   <script src="script.js"></script>
 </body>
 </html>
