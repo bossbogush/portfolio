@@ -1,0 +1,984 @@
+/* ================================================================
+   style.css — оформление сайта личного бренда фрилансера.
+   Темы оформления: светлая (по умолчанию, :root) и тёмная
+   ([data-theme='dark']). Кнопка в шапке меняет атрибут data-theme
+   у тега <html>; выбор хранится в localStorage.
+   Содержание:
+     1. CSS-переменные и базовые стили (светлая и тёмная темы)
+     2. Утилиты: контейнер, секции, кнопки
+     3. Шапка и навигация (бургер-меню, переключатель темы)
+     4. Главный экран
+     5. Раздел «Обо мне»
+     6. Галерея кейсов (CSS Grid)
+     7. Контакты и форма
+     8. Футер
+     9. Услуги и цены
+    10. Процесс работы
+    11. Медиазапросы — адаптивность
+   ================================================================ */
+
+/* ---------- 1. Переменные и базовые стили ---------- */
+
+/* Светлая тёплая тема: кремовые фоны, чернильно-фиолетовый текст,
+   индиго-акценты и тёплый оранжевый подчёркиватель. */
+:root {
+  --color-primary: #5b4bd8;        /* фирменный индиго */
+  --color-primary-dark: #4a3cc0;   /* индиго темнее (hover) */
+  --color-on-primary: #ffffff;     /* текст на кнопке-акценте */
+  --color-accent: #f28c38;         /* акцентный тёплый оранжевый */
+  --color-text: #241d38;           /* основной текст */
+  --color-text-soft: #3f3557;      /* мягкий текст */
+  --color-muted: #6f6288;          /* приглушённый текст */
+  --color-bg: #faf6ef;             /* фон страницы — тёплый кремовый */
+  --color-surface: #fffdf8;        /* фон карточек */
+  --color-border: #e9e1d4;         /* цвет рамок */
+  --color-header-bg: rgba(255, 253, 248, .85);
+  --color-footer-bg: #241d38;
+  --color-footer-text: #e6dcf2;
+  --color-danger: #dc2626;
+  --color-danger-bg: #fdeaea;
+  --color-success: #15803d;
+  --color-glow: rgba(242, 140, 56, .12);        /* тёплое свечение фона */
+  --color-glow-strong: rgba(91, 75, 216, .14);  /* свечение главного экрана */
+  --shadow-sm: 0 1px 3px rgba(36, 29, 56, .10);
+  --shadow-md: 0 10px 30px rgba(36, 29, 56, .12);
+  --radius: 16px;
+  --container: 1200px;             /* максимальная ширина контента */
+  --header-height: 76px;           /* высота шапки (для отступов) */
+  --transition: .3s ease;
+}
+
+/* Тёмная тема: глубокая индиго-ночь вместо привычного чёрного,
+   светлые сиреневые акценты и тёплый янтарный блик. */
+[data-theme='dark'] {
+  --color-primary: #8b7cf6;
+  --color-primary-dark: #a394ff;
+  --color-on-primary: #17122b;
+  --color-accent: #ffb454;
+  --color-text: #ede9f7;
+  --color-text-soft: #cbc2e2;
+  --color-muted: #a99bc7;
+  --color-bg: #16112a;
+  --color-surface: #1f1838;
+  --color-border: #322752;
+  --color-header-bg: rgba(22, 17, 42, .82);
+  --color-footer-bg: #100c20;
+  --color-footer-text: #c9bfe4;
+  --color-danger: #f87171;
+  --color-danger-bg: rgba(220, 38, 38, .16);
+  --color-success: #4ade80;
+  --color-glow: rgba(139, 124, 246, .12);
+  --color-glow-strong: rgba(139, 124, 246, .16);
+  --shadow-sm: 0 1px 3px rgba(0, 0, 0, .35);
+  --shadow-md: 0 10px 30px rgba(0, 0, 0, .45);
+}
+
+/* Универсальный сброс отступов и «коробочной» модели */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* Плавная прокрутка по якорным ссылкам (CSS-способ).
+   Для старых браузеров в script.js есть JS-fallback. */
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: "Segoe UI", system-ui, -apple-system, "Roboto", "Helvetica Neue", Arial, sans-serif;
+  font-size: 16px;
+  line-height: 1.65;
+  color: var(--color-text);
+  background-color: var(--color-bg);
+  /* Мягкое цветовое свечение добавляет фону глубины */
+  background-image: radial-gradient(1000px 520px at 84% -12%, var(--color-glow), transparent 62%);
+  background-repeat: no-repeat;
+  -webkit-font-smoothing: antialiased;
+  transition: background-color var(--transition), color var(--transition);
+}
+
+/* Блокировка прокрутки страницы при открытом мобильном меню */
+body.no-scroll {
+  overflow: hidden;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+ul {
+  list-style: none;
+}
+
+button,
+input,
+textarea {
+  font: inherit;
+}
+
+/* Единые видимые состояния фокуса — требование доступности (a11y) */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible {
+  outline: 3px solid rgba(91, 75, 216, .5);
+  outline-offset: 2px;
+}
+
+/* Отступ «липкой» шапки учитывается при прокрутке к якорям */
+section[id] {
+  scroll-margin-top: calc(var(--header-height) + 12px);
+}
+
+/* ---------- 2. Утилиты: контейнер, секции, кнопки ---------- */
+
+.container {
+  max-width: var(--container);
+  margin-inline: auto;
+  padding-inline: 24px;
+}
+
+.section {
+  padding: 88px 0;
+}
+
+.section__title {
+  font-size: clamp(26px, 3vw, 38px);
+  letter-spacing: -.02em;
+  margin-bottom: 12px;
+}
+
+/* Декоративная черта под заголовком секции */
+.section__title::after {
+  content: "";
+  display: block;
+  width: 64px;
+  height: 4px;
+  margin-top: 14px;
+  border-radius: 2px;
+  background: var(--color-accent);
+}
+
+.section__subtitle {
+  color: var(--color-muted);
+  max-width: 640px;
+  margin-bottom: 44px;
+}
+
+/* Кнопки: базовый класс + модификаторы */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 13px 26px;
+  border-radius: 12px;
+  font-weight: 600;
+  border: 2px solid transparent;
+  cursor: pointer;
+  transition: transform var(--transition), box-shadow var(--transition),
+              background-color var(--transition), color var(--transition);
+}
+
+.btn--primary {
+  background: var(--color-primary);
+  color: var(--color-on-primary);
+  box-shadow: 0 8px 20px rgba(91, 75, 216, .28);
+}
+
+.btn--primary:hover {
+  background: var(--color-primary-dark);
+  transform: translateY(-2px);
+}
+
+.btn--ghost {
+  border-color: var(--color-border);
+  background: var(--color-surface);
+}
+
+.btn--ghost:hover {
+  border-color: var(--color-primary);
+  color: var(--color-primary);
+  transform: translateY(-2px);
+}
+
+/* ---------- 3. Шапка и навигация ---------- */
+
+/* Липкая шапка: остаётся сверху, полупрозрачный фон + blur */
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: var(--color-header-bg);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid transparent;
+  transition: box-shadow var(--transition), border-color var(--transition),
+              background-color var(--transition);
+}
+
+/* Класс добавляется из JS после прокрутки страницы */
+.header--scrolled {
+  box-shadow: var(--shadow-sm);
+  border-bottom-color: var(--color-border);
+}
+
+.header__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  min-height: var(--header-height);
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 700;
+}
+
+.logo__icon {
+  flex-shrink: 0;
+}
+
+.nav__list {
+  display: flex;
+  gap: 8px;
+}
+
+.nav__link {
+  display: inline-block;
+  padding: 8px 14px;
+  border-radius: 10px;
+  color: var(--color-muted);
+  font-weight: 500;
+  transition: color var(--transition), background-color var(--transition);
+}
+
+.nav__link:hover {
+  color: var(--color-primary);
+  background: rgba(91, 75, 216, .10);
+}
+
+/* Активный пункт меню (подсвечивается из JS через IntersectionObserver) */
+.nav__link--active {
+  color: var(--color-primary);
+  background: rgba(91, 75, 216, .12);
+}
+
+/* Кнопки шапки: переключатель темы и бургер */
+.header__actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+/* Переключатель темы: луна в светлой теме, солнце — в тёмной */
+.theme-toggle {
+  display: inline-grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 1px solid var(--color-border);
+  border-radius: 12px;
+  background: var(--color-surface);
+  color: var(--color-text);
+  cursor: pointer;
+  transition: transform var(--transition), color var(--transition),
+              border-color var(--transition), background-color var(--transition);
+}
+
+.theme-toggle:hover {
+  color: var(--color-primary);
+  border-color: var(--color-primary);
+  transform: translateY(-2px);
+}
+
+.theme-toggle__icon--sun {
+  display: none;
+}
+
+[data-theme='dark'] .theme-toggle__icon--moon {
+  display: none;
+}
+
+[data-theme='dark'] .theme-toggle__icon--sun {
+  display: block;
+}
+
+/* Кнопка-бургер: по умолчанию скрыта, включается в медиазапросе ≤ 768px */
+.burger {
+  display: none;
+  flex-direction: column;
+  justify-content: center;
+  gap: 5px;
+  width: 44px;
+  height: 44px;
+  border: 0;
+  border-radius: 10px;
+  background: transparent;
+  cursor: pointer;
+}
+
+.burger__line {
+  display: block;
+  width: 22px;
+  height: 2px;
+  margin: 0 auto;
+  background: var(--color-text);
+  border-radius: 2px;
+  transition: transform var(--transition), opacity var(--transition);
+}
+
+/* Анимация бургера в крестик при открытом меню */
+.burger--active .burger__line:nth-child(1) {
+  transform: translateY(7px) rotate(45deg);
+}
+
+.burger--active .burger__line:nth-child(2) {
+  opacity: 0;
+}
+
+.burger--active .burger__line:nth-child(3) {
+  transform: translateY(-7px) rotate(-45deg);
+}
+
+/* ---------- 4. Главный экран ---------- */
+
+.hero {
+  padding: 72px 0 88px;
+  /* Цветовое свечение добавляет глубину первому экрану */
+  background: radial-gradient(1100px 560px at 82% -12%, var(--color-glow-strong), transparent 62%);
+}
+
+.hero__inner {
+  display: grid;
+  grid-template-columns: 1.15fr .85fr;
+  gap: 56px;
+  align-items: center;
+}
+
+.hero__badge {
+  display: inline-block;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: rgba(91, 75, 216, .12);
+  color: var(--color-primary);
+  font-size: 14px;
+  font-weight: 600;
+  margin-bottom: 18px;
+}
+
+/* clamp() плавно масштабирует заголовок между мобильной и десктопной шириной */
+.hero__title {
+  font-size: clamp(30px, 4vw, 52px);
+  line-height: 1.15;
+  letter-spacing: -.02em;
+  margin-bottom: 16px;
+}
+
+.accent {
+  color: var(--color-primary);
+}
+
+.hero__subtitle {
+  font-size: 19px;
+  color: var(--color-muted);
+  margin-bottom: 14px;
+}
+
+.hero__text {
+  margin-bottom: 26px;
+  color: var(--color-text-soft);
+}
+
+.hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-bottom: 36px;
+}
+
+.hero__stats {
+  display: flex;
+  gap: 36px;
+}
+
+.hero__stat strong {
+  display: block;
+  font-size: 26px;
+  color: var(--color-primary);
+}
+
+.hero__stat span {
+  font-size: 14px;
+  color: var(--color-muted);
+}
+
+/* Главное фото: фиксированные пропорции 4:5, скругление и тень */
+.hero__photo img {
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-md);
+}
+
+/* ---------- 5. Раздел «Обо мне» ---------- */
+
+.about__grid {
+  display: grid;
+  grid-template-columns: 1.05fr .95fr;
+  gap: 48px;
+  align-items: start;
+}
+
+.about__text p + p {
+  margin-top: 16px;
+}
+
+/* Список навыков в виде «чипов» */
+.about__skills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 24px;
+}
+
+.chip {
+  padding: 7px 14px;
+  border-radius: 999px;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  font-size: 14px;
+  color: var(--color-text-soft);
+}
+
+.about__cards {
+  display: grid;
+  gap: 18px;
+}
+
+.advantage {
+  padding: 22px 24px;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-sm);
+  transition: transform var(--transition), box-shadow var(--transition);
+}
+
+.advantage:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-md);
+}
+
+.advantage__icon {
+  color: var(--color-primary);
+  margin-bottom: 12px;
+}
+
+.advantage h3 {
+  font-size: 18px;
+  margin-bottom: 8px;
+}
+
+.advantage p {
+  color: var(--color-muted);
+  font-size: 15px;
+}
+
+/* ---------- 6. Галерея кейсов ---------- */
+
+/* Ключевая сетка галереи: auto-fit + minmax(280px, 1fr) —
+   колонки автоматически перестраиваются под ширину экрана. */
+.gallery__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 24px;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+  transition: transform var(--transition), box-shadow var(--transition);
+}
+
+/* Лёгкий hover-эффект: карточка приподнимается, тень усиливается */
+.card:hover {
+  transform: translateY(-6px);
+  box-shadow: var(--shadow-md);
+}
+
+.card__figure {
+  overflow: hidden;
+  aspect-ratio: 16 / 10;
+}
+
+.card__figure img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform .5s ease;
+}
+
+/* Плавное увеличение изображения при наведении на карточку */
+.card:hover .card__figure img {
+  transform: scale(1.06);
+}
+
+.card__body {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  flex-grow: 1;
+  padding: 20px 22px 24px;
+}
+
+.card__title {
+  font-size: 18px;
+}
+
+.card__text {
+  color: var(--color-muted);
+  font-size: 15px;
+  flex-grow: 1;
+}
+
+.card__tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.card__tags li {
+  font-size: 13px;
+  font-weight: 600;
+  padding: 4px 10px;
+  border-radius: 8px;
+  background: rgba(91, 75, 216, .12);
+  color: var(--color-primary);
+}
+
+/* ---------- 7. Контакты и форма ---------- */
+
+.contacts__grid {
+  display: grid;
+  grid-template-columns: .9fr 1.1fr;
+  gap: 48px;
+  align-items: start;
+}
+
+.contacts__info p {
+  color: var(--color-text-soft);
+  margin-bottom: 20px;
+}
+
+.contacts__list li {
+  margin-bottom: 10px;
+}
+
+.contacts__list span {
+  color: var(--color-muted);
+}
+
+.contacts__list a {
+  color: var(--color-primary);
+  font-weight: 600;
+}
+
+.contacts__list a:hover {
+  text-decoration: underline;
+}
+
+.form {
+  display: grid;
+  gap: 18px;
+  padding: 28px;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-sm);
+}
+
+.form__field {
+  display: grid;
+  gap: 6px;
+}
+
+.form__label {
+  font-weight: 600;
+  font-size: 15px;
+}
+
+.form__input {
+  width: 100%;
+  padding: 12px 14px;
+  border: 1.5px solid var(--color-border);
+  border-radius: 10px;
+  background: var(--color-surface);
+  color: var(--color-text);
+  transition: border-color var(--transition), box-shadow var(--transition);
+}
+
+.form__input:focus {
+  outline: none;
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 4px rgba(91, 75, 216, .16);
+}
+
+/* Подсветка поля с ошибкой (класс добавляет JavaScript) */
+.form__input--invalid {
+  border-color: var(--color-danger);
+  background: var(--color-danger-bg);
+}
+
+.form__textarea {
+  resize: vertical;
+  min-height: 120px;
+}
+
+.form__error {
+  min-height: 18px;
+  font-size: 13px;
+  color: var(--color-danger);
+}
+
+.form__status {
+  min-height: 22px;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.form__status--success {
+  color: var(--color-success);
+}
+
+.form__status--error {
+  color: var(--color-danger);
+}
+
+/* ---------- 8. Футер ---------- */
+
+.footer {
+  background: var(--color-footer-bg);
+  color: var(--color-footer-text);
+  padding: 36px 0;
+}
+
+.footer__inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.footer__copyright {
+  font-size: 14px;
+}
+
+.footer__contacts {
+  display: flex;
+  gap: 24px;
+}
+
+.footer__contacts a:hover {
+  color: var(--color-primary);
+}
+
+.footer__socials {
+  display: flex;
+  gap: 12px;
+}
+
+.footer__socials a {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, .08);
+  color: var(--color-footer-text);
+  transition: background-color var(--transition), transform var(--transition);
+}
+
+.footer__socials a:hover {
+  background: var(--color-primary);
+  transform: translateY(-3px);
+}
+
+/* ---------- 9. Услуги и цены ---------- */
+
+.services__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 24px;
+}
+
+.service {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 26px 26px 28px;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-sm);
+  transition: transform var(--transition), box-shadow var(--transition);
+}
+
+.service:hover {
+  transform: translateY(-6px);
+  box-shadow: var(--shadow-md);
+}
+
+.service__icon {
+  color: var(--color-primary);
+}
+
+.service__title {
+  font-size: 19px;
+}
+
+.service__price {
+  font-size: 24px;
+  font-weight: 800;
+  color: var(--color-primary);
+}
+
+.service__list {
+  display: grid;
+  gap: 8px;
+}
+
+.service__list li {
+  position: relative;
+  padding-left: 24px;
+  font-size: 15px;
+  color: var(--color-text-soft);
+}
+
+/* Галочка списка рисуется из двух сторон рамки, повёрнутых на 45° */
+.service__list li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 9px;
+  width: 12px;
+  height: 7px;
+  border-left: 2px solid var(--color-accent);
+  border-bottom: 2px solid var(--color-accent);
+  transform: rotate(-45deg);
+}
+
+.service__term {
+  margin-top: auto;
+  font-size: 14px;
+  color: var(--color-muted);
+}
+
+.services__note {
+  margin-top: 24px;
+  color: var(--color-muted);
+}
+
+.services__note a {
+  color: var(--color-primary);
+  font-weight: 600;
+}
+
+.services__note a:hover {
+  text-decoration: underline;
+}
+
+/* ---------- 10. Процесс работы ---------- */
+
+.process__list {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 24px;
+  list-style: none;
+}
+
+.step {
+  padding: 26px 22px;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-sm);
+  transition: transform var(--transition), box-shadow var(--transition);
+}
+
+.step:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-md);
+}
+
+.step__number {
+  display: inline-grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  margin-bottom: 14px;
+  border-radius: 12px;
+  background: rgba(91, 75, 216, .12);
+  color: var(--color-primary);
+  font-weight: 800;
+}
+
+.step__title {
+  font-size: 17px;
+  margin-bottom: 8px;
+}
+
+.step__text {
+  font-size: 15px;
+  color: var(--color-muted);
+}
+
+/* ---------- 11. Медиазапросы — адаптивность ---------- */
+
+/* Небольшие ноутбуки (1200px и меньше) */
+@media (max-width: 1200px) {
+  :root {
+    --container: 100%;
+  }
+
+  .hero__inner {
+    gap: 40px;
+  }
+}
+
+/* Планшеты в горизонтальной ориентации (992px и меньше) */
+@media (max-width: 992px) {
+  /* Главный экран, «Обо мне» и «Контакты» переходят в одну колонку */
+  .hero__inner {
+    grid-template-columns: 1fr;
+  }
+
+  .hero__photo {
+    max-width: 420px;
+    margin: 0 auto;
+  }
+
+  .about__grid,
+  .contacts__grid {
+    grid-template-columns: 1fr;
+  }
+
+  /* Шаги процесса: 4 колонки → 2 */
+  .process__list {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* Планшеты и смартфоны (768px и меньше): включаем бургер-меню */
+@media (max-width: 768px) {
+  :root {
+    --header-height: 64px;
+  }
+
+  .section {
+    padding: 64px 0;
+  }
+
+  /* Показываем кнопку-бургер */
+  .burger {
+    display: flex;
+  }
+
+  /* Навигация превращается в выезжающую справа панель */
+  .nav {
+    position: fixed;
+    top: var(--header-height);
+    right: 0;
+    width: min(320px, 82vw);
+    height: calc(100vh - var(--header-height));
+    padding: 28px 20px;
+    background: var(--color-surface);
+    border-left: 1px solid var(--color-border);
+    box-shadow: -12px 0 30px rgba(36, 29, 56, .12);
+    transform: translateX(100%);
+    transition: transform var(--transition);
+  }
+
+  /* Класс открытого состояния добавляет JavaScript */
+  .nav--open {
+    transform: translateX(0);
+  }
+
+  .nav__list {
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .nav__link {
+    display: block;
+    padding: 14px 16px;
+    font-size: 17px;
+  }
+
+  .hero {
+    padding: 48px 0 64px;
+  }
+
+  .hero__stats {
+    gap: 24px;
+  }
+
+  /* Шаги процесса: 2 колонки → 1 */
+  .process__list {
+    grid-template-columns: 1fr;
+  }
+
+  .footer__inner {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .footer__contacts {
+    flex-direction: column;
+    gap: 6px;
+    align-items: center;
+  }
+}
+
+/* Смартфоны (480px и меньше, включая 360–414px) */
+@media (max-width: 480px) {
+  .container {
+    padding-inline: 16px;
+  }
+
+  .hero__actions .btn {
+    width: 100%;
+  }
+
+  .hero__stats {
+    flex-wrap: wrap;
+    gap: 18px 28px;
+  }
+
+  .section__title {
+    font-size: 26px;
+  }
+
+  .form {
+    padding: 20px;
+  }
+}
